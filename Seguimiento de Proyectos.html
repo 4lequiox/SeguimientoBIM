@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cuestionario BIM - IDU</title>
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--muted:#94a3b8;--text:#e5e7eb;--accent:#22d3ee;--danger:#ef4444;--radius:14px;}
+    body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a;color:var(--text);padding:24px}
+    .container{max-width:950px;margin:auto}
+    h1{margin-bottom:12px}
+    fieldset{border:1px solid #1f2937;border-radius:var(--radius);padding:16px;background:var(--card);margin-bottom:18px}
+    legend{padding:0 8px;color:var(--accent);font-weight:600}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    select,input[type=text]{width:100%;padding:8px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--text)}
+    select[multiple]{height:130px}
+    input[readonly]{background:#1f2937;color:#94a3b8;cursor:not-allowed}
+    .grid{display:grid;gap:12px}
+    @media(min-width:680px){.grid.cols-2{grid-template-columns:1fr 1fr}}
+    .input-wrap{display:flex;align-items:center;background:#0b1220;border:1px solid #25324a;border-radius:12px;padding:6px 12px}
+    .input-wrap input{all:unset;color:var(--text);width:100%}
+    .suffix{margin-left:8px;color:var(--muted)}
+    .actions{display:flex;gap:12px;margin-top:12px}
+    button{border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;background:linear-gradient(180deg,#22d3ee,#06b6d4);color:#0b1220}
+    button.secondary{background:#1f2937;color:#e5e7eb;border:1px solid #334155}
+    .required{color:#fca5a5;margin-left:4px}
+    .hidden{display:none}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #334155;padding:6px;text-align:left}
+    th{background:#1f2937;color:var(--accent)}
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Cuestionario de seguimiento de proyectos BIMidu</h1>
+
+  <!-- Formulario -->
+  <form id="formBIM" novalidate>
+    <!-- Información básica -->
+    <fieldset>
+      <legend>1) Información básica</legend>
+      <label for="nombreProyecto">Nombre del proyecto<span class="required">*</span></label>
+      <select id="nombreProyecto" required>
+        <option value="">-- Seleccione un proyecto --</option>
+        <option>Andenes del Parque Gilma Jiménez</option>
+        <option>Empalme Av. José Celestino Mutis</option>
+        <option>Aceras ciclorruta calle 92-94</option>
+        <option>Av. Francisco Miranda</option>
+        <option>Ciclopuente Av. Boyacá - Canal Salitre</option>
+        <option>Patio Zonal SITP "El Gaco"</option>
+        <option>Estaciones G5</option>
+        <option>Corredor Séptima Lote 1</option>
+        <option>Corredor Séptima Lote 2</option>
+        <option>Corredor Séptima Lote 3</option>
+        <option>Puente peatonal calle 174</option>
+        <option>Calle 13 - STPM</option>
+        <option>Puente San Agustín - Rafael Uribe</option>
+        <option>Corredor Férreo del Sur</option>
+        <option>Cable Aéreo Localidades de Santafé y la Candelaria</option>
+        <option>Intersección Av. Medellín</option>
+        <option>Cable Aéreo San Cristóbal</option>
+        <option>Vía Cota - Cerro de la Conejera</option>
+        <option>Ciclorruta carrera 100 (Calles 70 Asuy y 63 sur)</option>
+        <option>Mariapaz</option>
+        <option>Puente Peatonal Luis Carlos Galán</option>
+        <option>Avenida Longitudinal de Occidente</option>
+        <option>Puente de la vereda "El Verjón"</option>
+        <option>Intersecciones de la Av. las Américas</option>
+        <option>Paso Peatonal y espacio público Calle 151</option>
+        <option>Canal Córdoba</option>
+        <option>Ciclorruta y espacio público "Trabuchy"</option>
+        <option>Cable Aéreo Potosí</option>
+        <option>Intercambiador vial Av. Medellín Calle 80</option>
+        <option>Puente peatonal Av. Laureano Gómez (Calle 112)</option>
+        <option>Troncal Caracas - Tramo 1</option>
+        <option>Transmilenio Av. 68 - Lote 1</option>
+        <option>Transmilenio Av. 68 - Lote 5</option>
+        <option>Transmilenio Av. 68 - Lote 8</option>
+        <option>Transmilenio Av. 68 - Lote 9</option>
+        <option>Transmilenio Av. Cali - Lote 1</option>
+        <option>Transmilenio Av. Cali - Lote 2</option>
+        <option>Transmilenio Av. Cali - Lote 3</option>
+        <option>Transmilenio Av. Cali - Lote 4</option>
+        <option>Patio La Reforma</option>
+        <option>Desnivel Autosur Av. Bosa</option>
+        <option>Calle 54 sur (Carrera 88C y Carrera 89B)</option>
+      </select>
+
+      <label for="fase">Seleccione fase(s) BIM<span class="required">*</span></label>
+      <select id="fase" multiple required>
+        <option value="prefactibilidad">Prefactibilidad</option>
+        <option value="factibilidad">Factibilidad</option>
+        <option value="diseno">Diseño</option>
+        <option value="construccion">Construcción</option>
+      </select>
+
+      <label for="responsable">Responsable del diligenciamiento<span class="required">*</span></label>
+      <select id="responsable" required>
+        <option value="">-- Seleccione responsable --</option>
+        <option>Juan Sebastián Morales</option>
+        <option>Ronald Garzón</option>
+        <option>Natalia Saenz</option>
+        <option>Juan Sebastián Arias</option>
+        <option>Hyvith Bello</option>
+        <option>Estefanía Bello</option>
+        <option>Luis Goyeneche</option>
+        <option>Camila Rincón</option>
+        <option>Natalia LaVerde</option>
+      </select>
+
+      <label for="fechaHora">Fecha y hora de diligenciamiento</label>
+      <input id="fechaHora" type="text" readonly>
+    </fieldset>
+
+    <!-- Avance general -->
+    <fieldset>
+      <legend>2) Avance general del proyecto</legend>
+      <div class="grid cols-2">
+        <div>
+          <label>Avance programado<span class="required">*</span></label>
+          <div class="input-wrap"><input id="avanceProgramado" class="decimal-only" type="text" placeholder="0.00 o N/A" required><span class="suffix">%</span></div>
+        </div>
+        <div>
+          <label>Avance ejecutado<span class="required">*</span></label>
+          <div class="input-wrap"><input id="avanceEjecutado" class="decimal-only" type="text" placeholder="0.00 o N/A" required><span class="suffix">%</span></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Contenedor dinámico -->
+    <div id="fasesContainer"></div>
+
+    <div class="actions">
+      <button type="button" id="btnResumen">Revisar datos</button>
+      <button type="reset" class="secondary">Limpiar</button>
+    </div>
+  </form>
+
+  <!-- Pantalla de resumen -->
+  <div id="resumen" class="hidden">
+    <h2>Resumen de la información</h2>
+    <div id="resumenDatos"></div>
+    <div class="actions">
+      <button id="btnEditar" class="secondary">Editar</button>
+      <button id="btnEnviar">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbxzixTpCt7MBJEvlC3klepor-SJ467rSdm5ByuUx5SnepAX2vMAP3VpiKIGnRsAMvY8/exec";
+const DECIMAL_REGEX=/^(?:\d+(?:\.\d*)?|\.\d+|N\/A)$/i;
+
+// Usos BIM por fase
+const USOS = {
+  prefactibilidad: [
+    "Modelado de condiciones existentes","Modelado de diseños existentes","Análisis de sitio",
+    "Autoría de diseño","Coordinación 3D","Revisión de diseño",
+    "Estimación de cantidades y presupuesto","Planeación de fases y simulación constructiva"
+  ],
+  factibilidad: [
+    "Modelado de condiciones existentes","Modelado de diseños existentes","Análisis de sitio",
+    "Autoría de diseño","Coordinación 3D","Revisión de diseño",
+    "Estimación de cantidades y presupuesto","Planeación de fases y simulación constructiva"
+  ],
+  diseno: [
+    "Modelado de condiciones existentes","Modelado de diseños existentes","Análisis de sitio",
+    "Autoría de diseño","Coordinación 3D","Revisión de diseño",
+    "Estimación de cantidades y presupuesto","Planeación de fases y simulación constructiva"
+  ],
+  construccion: [
+    "Modelado de condiciones existentes","Modelado de diseños existentes","Análisis de sitio",
+    "Autoría de diseño","Coordinación 3D","Revisión de diseño",
+    "Estimación de cantidades y presupuesto","Planeación de fases y simulación constructiva",
+    "Control de obra","Modelado record"
+  ]
+};
+
+// Generar bloques dinámicos
+function bloquePreguntas(fase){
+  let nombreFase = fase.charAt(0).toUpperCase()+fase.slice(1);
+  let html = `<fieldset><legend>Avance por usos BIM - ${nombreFase}</legend>`;
+
+  // Campos adicionales
+  html += `
+  <div class="grid cols-2">
+    <div>
+      <label>Avance BIM programado - ${nombreFase}<span class="required">*</span></label>
+      <div class="input-wrap">
+        <input class="decimal-only" data-fase="${fase}" data-uso="Avance BIM Programado" 
+          type="text" placeholder="0.00 o N/A" required>
+        <span class="suffix">%</span>
+      </div>
+    </div>
+    <div>
+      <label>Avance BIM ejecutado - ${nombreFase}<span class="required">*</span></label>
+      <div class="input-wrap">
+        <input class="decimal-only" data-fase="${fase}" data-uso="Avance BIM Ejecutado" 
+          type="text" placeholder="0.00 o N/A" required>
+        <span class="suffix">%</span>
+      </div>
+    </div>
+  </div>`;
+
+  // Usos BIM originales
+  html += `<div class="grid cols-2">`;
+  USOS[fase].forEach(u=>{
+    html += `
+    <div>
+      <label>${u}<span class="required">*</span></label>
+      <div class="input-wrap">
+        <input class="decimal-only" data-fase="${fase}" data-uso="${u}" 
+          type="text" placeholder="0.00 o N/A" required>
+        <span class="suffix">%</span>
+      </div>
+    </div>`;
+  });
+  html += `</div></fieldset>`;
+  return html;
+}
+
+// Mostrar dinámico
+document.getElementById("fase").addEventListener("change",e=>{
+  const cont=document.getElementById("fasesContainer");
+  cont.innerHTML="";
+  const seleccion=[...e.target.selectedOptions].map(o=>o.value);
+  seleccion.forEach(f=>{cont.innerHTML+=bloquePreguntas(f)});
+  activarValidacion();
+});
+
+// Validación
+function validar(input){
+  const v=input.value.trim();
+  const ok=v!==""&&DECIMAL_REGEX.test(v);
+  input.setAttribute("aria-invalid",ok?"false":"true");
+  return ok;
+}
+function bloquearTeclas(e){
+  if(e.key.length===1&&!/[0-9.NA]/i.test(e.key)) e.preventDefault();
+}
+function activarValidacion(){
+  document.querySelectorAll('.decimal-only').forEach(inp=>{
+    inp.addEventListener('keypress',bloquearTeclas);
+    inp.addEventListener('input',()=>validar(inp));
+    inp.addEventListener('blur',()=>validar(inp));
+  });
+}
+
+// Fecha y hora
+function setFechaHora(){
+  const now=new Date();
+  const opciones={year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'};
+  document.getElementById("fechaHora").value=new Intl.DateTimeFormat("es-CO",opciones).format(now);
+}
+setFechaHora();
+
+// Pantalla de resumen
+document.getElementById("btnResumen").addEventListener("click",()=>{
+  const proyecto=document.getElementById("nombreProyecto").value;
+  const fases=[...document.getElementById("fase").selectedOptions].map(o=>o.value);
+  const responsable=document.getElementById("responsable").value;
+  const fechaHora=document.getElementById("fechaHora").value;
+  const avanceGeneralProgramado=document.getElementById("avanceProgramado").value;
+  const avanceGeneralEjecutado=document.getElementById("avanceEjecutado").value;
+
+  const fasesAvance={};
+  document.querySelectorAll("#fasesContainer input.decimal-only").forEach(inp=>{
+    const fase=inp.dataset.fase;
+    const uso=inp.dataset.uso;
+    if(!fasesAvance[fase]) fasesAvance[fase]={};
+    fasesAvance[fase][uso]=inp.value;
+  });
+
+  let resumenHTML=`<table><tr><th>Campo</th><th>Valor</th></tr>`;
+  resumenHTML+=`<tr><td>Proyecto</td><td>${proyecto}</td></tr>`;
+  resumenHTML+=`<tr><td>Fases</td><td>${fases.join(", ")}</td></tr>`;
+  resumenHTML+=`<tr><td>Responsable</td><td>${responsable}</td></tr>`;
+  resumenHTML+=`<tr><td>Fecha</td><td>${fechaHora}</td></tr>`;
+  resumenHTML+=`<tr><td>Avance Programado</td><td>${avanceGeneralProgramado}</td></tr>`;
+  resumenHTML+=`<tr><td>Avance Ejecutado</td><td>${avanceGeneralEjecutado}</td></tr>`;
+  for(let f in fasesAvance){
+    resumenHTML+=`<tr><th colspan="2">Usos BIM - ${f}</th></tr>`;
+    for(let u in fasesAvance[f]){
+      resumenHTML+=`<tr><td>${u}</td><td>${fasesAvance[f][u]}</td></tr>`;
+    }
+  }
+  resumenHTML+="</table>";
+
+  document.getElementById("resumenDatos").innerHTML=resumenHTML;
+  document.getElementById("formBIM").classList.add("hidden");
+  document.getElementById("resumen").classList.remove("hidden");
+
+  window.payload={proyecto,fases,responsable,fechaHora,avanceGeneralProgramado,avanceGeneralEjecutado,fasesAvance};
+});
+
+// Botones
+document.getElementById("btnEditar").addEventListener("click",()=>{
+  document.getElementById("resumen").classList.add("hidden");
+  document.getElementById("formBIM").classList.remove("hidden");
+});
+document.getElementById("btnEnviar").addEventListener("click",()=>{
+  const formPayload = new URLSearchParams();
+  for (const key in window.payload) {
+    if (typeof window.payload[key] === "object") {
+      formPayload.append(key, JSON.stringify(window.payload[key]));
+    } else {
+      formPayload.append(key, window.payload[key]);
+    }
+  }
+  fetch(scriptURL,{method:"POST",body: formPayload})
+  .then(()=>alert("Formulario enviado correctamente."))
+  .catch(err=>alert("Error al enviar: "+err));
+});
+</script>
+</body>
+</html>
